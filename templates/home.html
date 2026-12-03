@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Library Management</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/books/">Books</a></li>
+            <li><a href="/members/">Members</a></li>
+            <li><a href="/issue-return/">Issue & Return</a></li>
+            <li><a href="/add-book/">Add Book</a></li>
+            <li><a href="/add-member/">Add Member</a></li>
+            <li><a href="/import-books/">Import CSV</a></li>
+            <li><a href="/admin/">Admin</a></li>
+            <li>
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="welcome">
+
+        <h1>Welcome to Our Library</h1>
+
+        <p>
+            Discover knowledge, explore books, and enjoy
+            a better reading experience.
+        </p>
+
+        <a href="/admin/" class="welcome-btn">Explore Library</a>
+
+    </section>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h2>Total Books</h2>
+            <p>{{ total_books }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Members</h2>
+            <p>{{ total_members }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Books Issued</h2>
+            <p>{{ issued_books }}</p>
+        </div>
+
+    </section>
+
+    <!-- Recently Added Books Section -->
+    <section class="recent-books">
+
+        <h2>Recently Added Books</h2>
+
+        <div class="book-container">
+
+            {% for book in recent_books %}
+
+            <div class="book-card">
+
+                <h3>{{ book.title }}</h3>
+
+                <p>Author: {{ book.author }}</p>
+
+                <p>Category: {{ book.category }}</p>
+
+            </div>
+
+            {% empty %}
+
+            <p>No books available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

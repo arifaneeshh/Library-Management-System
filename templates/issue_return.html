@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue & Return - Library Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Library Management</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/books/">Books</a></li>
+            <li><a href="/members/">Members</a></li>
+            <li><a href="/issue-return/">Issue & Return</a></li>
+            <li><a href="/add-book/">Add Book</a></li>
+            <li><a href="/add-member/">Add Member</a></li>
+            <li><a href="/import-books/">Import CSV</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- Issue Book Form -->
+    <section class="issue-form-section">
+
+        <h2>Issue a Book</h2>
+
+        {% if error %}
+            <p class="issue-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" class="issue-form-card">
+            {% csrf_token %}
+
+            <label for="book">Select Book:</label>
+
+            <select name="book" id="book" required>
+                <option value="">-- Select a Book --</option>
+
+                {% for book in books %}
+                    <option value="{{ book.id }}">
+                        {{ book.title }} (Available: {{ book.quantity }})
+                    </option>
+                {% empty %}
+                    <option value="">No books available</option>
+                {% endfor %}
+            </select>
+
+            <label for="member">Select Member:</label>
+
+            <select name="member" id="member" required>
+                <option value="">-- Select a Member --</option>
+
+                {% for member in members %}
+                    <option value="{{ member.id }}">
+                        {{ member.name }}
+                    </option>
+                {% empty %}
+                    <option value="">No members registered</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Issue Book</button>
+
+        </form>
+
+    </section>
+
+    <!-- Issue and Return Records -->
+    <section class="recent-books">
+
+        <h2>Book Issue & Return Records</h2>
+
+        <div class="book-container">
+
+            {% for loan in loans %}
+
+                <div class="book-card">
+
+                    <h3>{{ loan.book.title }}</h3>
+
+                    <p>Member: {{ loan.member.name }}</p>
+
+                    <p>Issue Date: {{ loan.issue_date }}</p>
+
+                    <p>Return Date:
+                        {% if loan.return_date %}
+                            {{ loan.return_date }}
+                        {% else %}
+                            Not Returned
+                        {% endif %}
+                    </p>
+
+                    <p>Status:
+                        {% if loan.is_returned %}
+                            Returned
+                        {% else %}
+                            Issued
+                        {% endif %}
+                    </p>
+
+                    <!-- Return Book Button -->
+                    {% if not loan.is_returned %}
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="action" value="return">
+                            <input type="hidden" name="loan_id" value="{{ loan.id }}">
+
+                            <button type="submit" class="return-btn">
+                                Return Book
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p>No issue or return records available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

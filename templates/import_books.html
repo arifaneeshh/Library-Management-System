@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Import Books - Library Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Library Management</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/books/">Books</a></li>
+            <li><a href="/members/">Members</a></li>
+            <li><a href="/issue-return/">Issue & Return</a></li>
+            <li><a href="/add-book/">Add Book</a></li>
+            <li><a href="/add-member/">Add Member</a></li>
+            <li><a href="/import-books/">Import CSV</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="recent-books">
+
+        <h2>Import Books Using CSV</h2>
+
+        <p>
+            Upload a CSV file to add multiple books to your library database.
+        </p>
+
+        <!-- CSV Upload Form -->
+        <form method="POST"
+              action="/import-books/"
+              enctype="multipart/form-data"
+              class="search-form">
+
+            {% csrf_token %}
+
+            <input type="file"
+                   name="csv_file"
+                   accept=".csv"
+                   required>
+
+            <button type="submit">Import Books</button>
+
+        </form>
+
+        <!-- Error Message -->
+        {% if error %}
+
+        <p style="color: red; font-weight: bold; text-align: center;">
+            {{ error }}
+        </p>
+
+        {% endif %}
+
+        <!-- Import Success Message -->
+        {% if imported_count or skipped_count %}
+
+        <div style="text-align: center; margin-top: 30px;">
+
+            <h3 style="color: green;">
+                CSV Import Completed Successfully!
+            </h3>
+
+            <p>
+                Successfully Imported:
+                <strong>{{ imported_count }}</strong> books
+            </p>
+
+            <p>
+                Skipped:
+                <strong>{{ skipped_count }}</strong> books
+            </p>
+
+            <p>
+                Your library database has been updated.
+            </p>
+
+            <a href="/books/">View All Books</a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Member - Library Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Library Management</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/books/">Books</a></li>
+            <li><a href="/members/">Members</a></li>
+            <li><a href="/issue-return/">Issue & Return</a></li>
+            <li><a href="/add-book/">Add Book</a></li>
+            <li><a href="/add-member/">Add Member</a></li>
+            <li><a href="/import-books/">Import CSV</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="recent-books">
+
+        <h2>Add a New Member</h2>
+
+        <form method="POST" action="/add-member/" class="search-form">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter member name"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter email address"
+                required
+            >
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Enter phone number"
+                required
+            >
+
+            <textarea
+                name="address"
+                placeholder="Enter member address"
+                required
+                rows="4"
+            ></textarea>
+
+            <button type="submit">Save Member</button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

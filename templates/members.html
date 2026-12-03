@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Members - Library Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Library Management</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/books/">Books</a></li>
+            <li><a href="/members/">Members</a></li>
+            <li><a href="/issue-return/">Issue & Return</a></li>
+            <li><a href="/add-book/">Add Book</a></li>
+            <li><a href="/add-member/">Add Member</a></li>
+            <li><a href="/import-books/">Import CSV</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="recent-books">
+
+        <h2>All Library Members</h2>
+
+        <!-- Search Bar -->
+        <form method="GET" action="/members/" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search by member name, email or phone..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div class="book-container">
+
+            {% for member in members %}
+
+            <div class="book-card">
+
+                <h3>{{ member.name }}</h3>
+
+                <p>Email: {{ member.email }}</p>
+
+                <p>Phone: {{ member.phone }}</p>
+
+                <p>Address: {{ member.address }}</p>
+
+            </div>
+
+            {% empty %}
+
+            <p>No matching members found.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

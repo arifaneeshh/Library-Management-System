@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Books - Library Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Library Management</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/books/">Books</a></li>
+            <li><a href="/members/">Members</a></li>
+            <li><a href="/issue-return/">Issue & Return</a></li>
+            <li><a href="/add-book/">Add Book</a></li>
+            <li><a href="/add-member/">Add Member</a></li>
+            <li><a href="/import-books/">Import CSV</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="recent-books">
+
+        <h2>All Library Books</h2>
+
+        <!-- Search Bar -->
+        <form method="GET" action="/books/" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search by book title or author..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div class="book-container">
+
+            {% for book in books %}
+
+            <div class="book-card">
+
+                <h3>{{ book.title }}</h3>
+
+                <p>Author: {{ book.author }}</p>
+
+                <p>Category: {{ book.category }}</p>
+
+                <p>Quantity: {{ book.quantity }}</p>
+
+            </div>
+
+            {% empty %}
+
+            <p>No matching books found.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

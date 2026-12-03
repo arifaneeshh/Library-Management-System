@@ -1,0 +1,316 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FAF7F0;
+    margin: 0;
+    padding: 0;
+    color: #5B4636;
+}
+
+/* Main heading */
+h1 {
+    background-color: #C49A45;
+    color: #5B4636;
+    text-align: center;
+    padding: 30px;
+    margin: 0;
+}
+
+/* Paragraph */
+p {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 30px;
+    color: #5B4636;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #C49A45;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 3px solid #5B4636;
+}
+
+/* Website Logo */
+.logo {
+    color: #5B4636;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Navigation Menu */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Links */
+.navbar ul li a {
+    color: #5B4636;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Hover Effect */
+.navbar ul li a:hover {
+    color: #ffd166;
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #FAF7F0;
+}
+
+/* Welcome Heading */
+.welcome h1 {
+    background-color: transparent;
+    color: #5B4636;
+    font-size: 38px;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+/* Welcome Description */
+.welcome p {
+    color: #5B4636;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 auto 30px;
+}
+
+/* Explore Library Button */
+.welcome-btn {
+    display: inline-block;
+    background-color: #C49A45;
+    color: #3E2B20;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Button Hover Effect */
+.welcome-btn:hover {
+    background-color: #A77D2F;
+    color: white;
+}
+/* Dashboard Section */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 30px;
+    flex-wrap: wrap;
+}
+
+/* Dashboard Cards */
+.card {
+    background-color: white;
+    border: 2px solid #C49A45;
+    border-radius: 10px;
+    width: 250px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Headings */
+.card h2 {
+    color: #5B4636;
+    font-size: 20px;
+}
+
+/* Card Numbers */
+.card p {
+    color: #C49A45;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0 0;
+}
+
+/* Recently Added Books Section */
+.recent-books {
+    padding: 40px 50px;
+    text-align: center;
+}
+
+/* Section Heading */
+.recent-books h2 {
+    color: #5B4636;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* Book Container */
+.book-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* Individual Book Card */
+.book-card {
+    background-color: white;
+    border: 2px solid #C49A45;
+    border-radius: 10px;
+    width: 220px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Book Title */
+.book-card h3 {
+    color: #5B4636;
+    font-size: 19px;
+}
+
+/* Book Details */
+.book-card p {
+    color: #5B4636;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+/* Search Bar */
+.search-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+/* Search Input */
+.search-form input {
+    width: 350px;
+    padding: 12px;
+    border: 2px solid #C49A45;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+}
+
+/* Search Button */
+.search-form button {
+    background-color: #C49A45;
+    color: #3E2B20;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Search Button Hover */
+.search-form button:hover {
+    background-color: #A77D2F;
+    color: white;
+}
+
+
+/* Issue Book Form */
+.issue-form-section {
+    padding: 20px 20px 10px;
+    text-align: center;
+}
+
+.issue-form-section h2 {
+    color: #5B4636;
+    font-size: 28px;
+    margin: 10px 0 20px;
+}
+
+.issue-form-card {
+    background-color: white;
+    border: 2px solid #C49A45;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.issue-form-card label {
+    text-align: left;
+    font-weight: bold;
+    color: #5B4636;
+}
+
+.issue-form-card select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #C49A45;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.issue-form-card button {
+    background-color: #C49A45;
+    color: #3E2B20;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.issue-form-card button:hover {
+    background-color: #A77D2F;
+    color: white;
+}
+
+.issue-error {
+    color: red;
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+/* Return Book Button */
+.return-btn {
+    background-color: #5B4636;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.return-btn:hover {
+    background-color: #3E2B20;
+}
+
+
+/* Logout Button */
+.logout-btn {
+    background-color: #C49A45;
+    color: #3E2B20;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background-color: #A77D2F;
+}
